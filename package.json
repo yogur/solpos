@@ -1,0 +1,66 @@
+{
+  "name": "@yogur/solpos",
+  "version": "0.1.0",
+  "description": "High-accuracy topocentric solar position, sunrise/transit/sunset, and twilight.",
+  "keywords": [
+    "solar",
+    "sun",
+    "sunrise",
+    "sunset",
+    "twilight",
+    "solar-position",
+    "azimuth",
+    "zenith",
+    "spa",
+    "astronomy"
+  ],
+  "license": "MIT",
+  "author": "Abed Al-Kibbe",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "doc"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "prebuild": "npm run clean",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "pack:check": "npm run build && node scripts/check-package.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint:check && npm run format:check && npm run typecheck && npm run test && npm run pack:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.1.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "eslint": "^10.6.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.63.0",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "temporal-polyfill": "1.0.1"
+  }
+}
