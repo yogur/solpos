@@ -15,7 +15,17 @@
     "astronomy"
   ],
   "license": "MIT",
-  "author": "Abed Al-Kibbe",
+  "author": "Abdul Rahman Al-Kibbe",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yogur/solpos.git"
+  },
+  "bugs": "https://github.com/yogur/solpos/issues",
+  "homepage": "https://github.com/yogur/solpos#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "type": "module",
   "exports": {
     ".": {
